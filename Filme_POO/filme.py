@@ -1,6 +1,6 @@
 class Filme:
      
-    def __init__(self, titulo, genero, diretor ,pais_origem,produtora,classificacao,avaliacao, duracao, ano): 
+    def __init__(self, titulo, genero, diretor ,pais_origem,produtora,classificacao,duracao, ano): 
         self._titulo = self._validar_string(titulo,"titulo")
         self._genero = self._validar_string(genero,"genêro")
         self._diretor= self._validar_string(diretor,"diretor")

@@ -7,8 +7,6 @@ class Catalogo:
         self.musica_atual = None
         self.reproducoes = {}
         self.favoritos = []
-
-
     #===========================================================================
     @staticmethod
     def _normalizar(texto):
@@ -27,7 +25,6 @@ class Catalogo:
                 return True
         return False    
     
-
     def adicionar_musica(self, musica):
         if not isinstance(musica, Musica):
             raise TypeError("É necessário informar um objeto da classe Musica.")
@@ -40,12 +37,11 @@ class Catalogo:
         self.reproducoes[musica] = 0 # personalizar da forma que quiser!
         print(f"A música {musica.nome} foi adiconada ao catálogo de músicas!")
 
-
     def remover_musica(self, musica):
         # Verificando se não existe no catálogo
         if musica not in self.musicas:
             return False
-
+        
         # Verificando se a música a sser removida é a musica atual
         if self.musica_atual is musica:
             self.musica_atual = None
