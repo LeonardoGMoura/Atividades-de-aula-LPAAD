@@ -163,4 +163,67 @@ class CatalogoFilmes:
             return [filme for filme in self._filmes
                     if filme.ano == ano]
     
-    
+#===========================================================================
+# Aqui vamos implementar os métodos de salvar e carregar o catálogo de filmes em um arquivo CSV
+
+    def exportar_csv(self, caminho):
+        with open(caminho, "w", encoding="utf-8", newline="") as arquivo:
+            escrever = csv.writer(arquivo)
+            cabecalho = ["titulo", "genero", "diretor", "pais_origem", "produtora",
+                        "classificacao", "avaliacao", "duracao", "ano",
+                        "reproducoes", "favorito", "avaliacao_usuario"]
+            escrever.writerow(cabecalho)
+
+            for filme in self._filmes:
+                if filme in self._favoritos:
+                    favorito = 1
+                else:
+                    favorito = 0
+
+                if filme in self._avaliacoes:
+                    avaliacao_usuario = self._avaliacoes[filme]
+                else:
+                    avaliacao_usuario = ""
+
+                dados = [
+                        filme.titulo,
+                        filme.genero,
+                        filme.diretor,
+                        filme.pais_origem,
+                        filme.produtora,
+                        filme.classificacao,
+                        filme.avaliacao,
+                        filme.duracao,
+                        filme.ano,
+                        self._reproducoes[filme],
+                        favorito,
+                        avaliacao_usuario]
+                
+                escrever.writerow(dados)
+
+
+    def importar_csv(self, caminho):
+        with open(caminho, "r", encoding="utf-8", newline="") as arquivo:
+            ler = csv.DictReader(arquivo)
+            
+            for linha in ler:
+                filme = Filme(
+                    linha["titulo"],
+                    linha["genero"],
+                    linha["diretor"],
+                    linha["pais_origem"],
+                    linha["produtora"],
+                    linha["classificacao"],
+                    float(linha["avaliacao"]),
+                    int(linha["duracao"]),
+                    int(linha["ano"]))
+                self.adicionar_filme(filme)
+
+                if self.adicionar_filme(filme):
+                    self._reproducoes[filme] = int(linha.get("reproducoes", "0"))
+
+                    if int(linha.get("favorito", "0")) == 1:
+                        self.favoritar_filme(filme)
+
+                    if linha.get("avaliacao_usuario", "") != "":
+                        self._avaliacoes[filme] = float(linha["avaliacao_usuario"])

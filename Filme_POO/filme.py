@@ -1,3 +1,4 @@
+
 class Filme:
      
     def __init__(self, titulo, genero, diretor ,pais_origem,produtora,classificacao,duracao, ano): 
@@ -9,6 +10,7 @@ class Filme:
         self._classificacao = self._validar_string(classificacao,"classificação")
         self._duracao = self._validar_int(duracao,"duração")
         self._ano = self._validar_int(ano,"ano")
+        self._avaliacao = self._validar_avaliacao(avaliacao)
 
     @staticmethod
     def _validar_string(valor,atributo): 
@@ -21,6 +23,12 @@ class Filme:
             if type(valor) is not int or valor <=0:
                 raise ValueError(f"o atributo {atributo} deve ser um numero não vazio")
             return valor
+
+    @staticmethod
+    def _validar_avaliacao(valor):
+        if type(valor) not in (int, float) or not 0 <= valor <= 10:
+            raise ValueError("A avaliação deve ser um número entre 0 e 10.")
+        return valor
 
     
 #================================================================================================
@@ -59,6 +67,10 @@ class Filme:
     @property
     def ano(self):
             return self._ano
+
+    @property
+    def avaliacao(self):
+        return self._avaliacao
 
     # Representação textual do objeto (__str__)
     def __str__(self):

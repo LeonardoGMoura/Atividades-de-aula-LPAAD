@@ -41,7 +41,7 @@ class Catalogo:
         # Verificando se não existe no catálogo
         if musica not in self.musicas:
             return False
-        
+            
         # Verificando se a música a sser removida é a musica atual
         if self.musica_atual is musica:
             self.musica_atual = None
