@@ -9,6 +9,27 @@ class CatalogoFilmes:
         self._favoritos = []
         self._avaliacoes = {}
 
+# Propriedades de leitura (@property)
+    @property
+    def filmes(self):
+        return list(self._filmes)
+
+    @property
+    def favoritos(self):
+        return list(self._favoritos)
+
+    @property
+    def reproducoes(self):
+        return dict(self._reproducoes)
+
+    @property
+    def avaliacoes(self):
+        return dict(self._avaliacoes)
+
+    @property
+    def filme_atual(self):
+        return self._filme_atual
+
 #===========================================================================
     @staticmethod
     def _normalizar(texto):
@@ -27,7 +48,7 @@ class CatalogoFilmes:
                 cadastrado.duracao == filme.duracao and
                 cadastrado.ano == filme.ano):
                 return True
-            return False
+        return False
 
     def adicionar_filme(self, filme):
         if not isinstance(filme, Filme):
@@ -217,13 +238,14 @@ class CatalogoFilmes:
                     float(linha["avaliacao"]),
                     int(linha["duracao"]),
                     int(linha["ano"]))
-                self.adicionar_filme(filme)
 
-                if self.adicionar_filme(filme):
-                    self._reproducoes[filme] = int(linha.get("reproducoes", "0"))
+                if self.adicionar_filme(filme) is False:
+                    continue
 
-                    if int(linha.get("favorito", "0")) == 1:
-                        self.favoritar_filme(filme)
+                self._reproducoes[filme] = int(linha.get("reproducoes", "0"))
 
-                    if linha.get("avaliacao_usuario", "") != "":
-                        self._avaliacoes[filme] = float(linha["avaliacao_usuario"])
+                if int(linha.get("favorito", "0")) == 1:
+                    self.favoritar_filme(filme)
+
+                if linha.get("avaliacao_usuario", "") != "":
+                    self._avaliacoes[filme] = Filme._validar_avaliacao(float(linha["avaliacao_usuario"]))

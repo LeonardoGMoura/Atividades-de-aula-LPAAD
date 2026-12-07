@@ -8,9 +8,10 @@ class Filme:
         self._pais_origem = self._validar_string(pais_origem,"pais de origem")
         self._produtora = self._validar_string(produtora, "produtora")
         self._classificacao = self._validar_string(classificacao,"classificação")
+        self._avaliacao = self._validar_avaliacao(avaliacao)
         self._duracao = self._validar_int(duracao,"duração")
         self._ano = self._validar_int(ano,"ano")
-        self._avaliacao = self._validar_avaliacao(avaliacao)
+        
 
     @staticmethod
     def _validar_string(valor,atributo): 
@@ -94,6 +95,9 @@ class Filme:
         
     def mostrar_pais_origem(self):
         print(f"País de origem: {self._pais_origem}.")
+
+    def mostrar_produtora(self):
+        print(f"Produtora: {self._produtora}.")
         
     def mostrar_classificacao(self):
         print(f"Classificação: {self._classificacao}.")
@@ -103,6 +107,9 @@ class Filme:
 
     def mostrar_ano(self):
             print(f"Ano de lançamento: {self._ano}.")
+
+    def mostrar_avaliacao(self):
+        print(f"Avaliação: {self._avaliacao}.")
             
     # Método para mostrar todas as informações
     def mostrar_detalhe(self):
@@ -110,9 +117,12 @@ class Filme:
         self.mostrar_genero()
         self.mostrar_diretor()
         self.mostrar_pais_origem()
+        self.mostrar_produtora()
         self.mostrar_classificacao()
+        self.mostrar_avaliacao()
         self.mostrar_duracao()
         self.mostrar_ano()
+        
    
     #=========================================================================================#  
     #=========================================================================================#
@@ -135,6 +145,10 @@ class Filme:
         self._pais_origem = self._validar_string(novo_pais, "país de origem")
         print(f"País de origem atualizado para: {self._pais_origem}")  
 
+    def alterar_produtora(self, nova_produtora):
+        self._produtora = self._validar_string(nova_produtora, "produtora")
+        print(f"Produtora atualizada para: {self._produtora}")
+
     def alterar_classificacao(self, nova_classificacao):
         self._classificacao = self._validar_string(nova_classificacao, "classificação")
         print(f"Classificação atualizada para: {self._classificacao}") 
@@ -146,4 +160,9 @@ class Filme:
     def alterar_ano(self, novo_ano):
         self._ano = self._validar_int(novo_ano, "ano")
         print(f"Ano de lançamento atualizado para: {self._ano}") 
-        #=========================================================================================#
+
+    def alterar_avaliacao(self, nova_avaliacao):
+        self._avaliacao = self._validar_avaliacao(nova_avaliacao)
+        print(f"Avaliação atualizada para: {self._avaliacao}")
+
+    #=========================================================================================#
